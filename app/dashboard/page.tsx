@@ -1,6 +1,16 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
-import { LogoutButton } from "@/components/auth/logout-button";
+import { GitHubApiError } from "@/lib/github";
+import { getProfileAnalysis } from "@/lib/profile";
+import { formatNumber } from "@/lib/utils";
+import { DashboardSidebar } from "@/components/dashboard/dashboard-sidebar";
+import { ProfileCard } from "@/components/profile/profile-card";
+import { ProfileHealth } from "@/components/profile/profile-health";
+import { StatCard } from "@/components/cards/stat-card";
+import { LanguageList } from "@/components/repositories/language-list";
+import { RepositoryTable } from "@/components/repositories/repository-table";
+import { RepositoryInsights } from "@/components/repositories/repository-insights";
+import { ActivityPanel } from "@/components/repositories/activity-panel";
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -8,67 +18,56 @@ export default async function DashboardPage() {
   if (!session?.user) {
     redirect("/");
   }
+  const username = session.user.username;
+  if (!username) redirect("/");
 
-  const { name, email, image, username, profileUrl } = session.user;
-  const resolvedProfileUrl =
-    profileUrl ?? (username ? `https://github.com/${username}` : undefined);
+  try {
+    const data = await getProfileAnalysis(username, session.user.accessToken);
+    const { profile, repositories, analysis, health } = data;
 
-  return (
-    <main className="dashboard-page">
-      <section className="dashboard-card" aria-labelledby="dashboard-title">
-        <div className="dashboard-heading">
-          <div>
-            <p className="section-kicker">GitHub account</p>
-            <h1 id="dashboard-title">Dashboard</h1>
-          </div>
-          <LogoutButton />
+    return (
+      <main className="dashboard-shell">
+        <DashboardSidebar username={username} />
+        <div className="dashboard-main">
+          <ProfileCard profile={profile} />
+
+          <section className="stats-grid" aria-label="Repository statistics">
+            <StatCard label="Repositories" value={formatNumber(analysis.totalRepositories)} detail="Public repositories" />
+            <StatCard label="Total stars" value={formatNumber(analysis.totalStars)} detail="Across repositories" />
+            <StatCard label="Total forks" value={formatNumber(analysis.totalForks)} detail="Across repositories" />
+            <StatCard label="Average stars" value={analysis.averageStars.toFixed(1)} detail="Per repository" />
+            <StatCard label="Average forks" value={analysis.averageForks.toFixed(1)} detail="Per repository" />
+          </section>
+
+          <RepositoryInsights repositories={repositories} analysis={analysis} />
+
+          <section className="dashboard-two-column">
+            <ProfileHealth {...health} />
+            <LanguageList languages={analysis.languages} />
+          </section>
+
+          <RepositoryTable repositories={repositories} />
+          <ActivityPanel repositories={repositories} />
         </div>
-
-        <div className="dashboard-profile">
-          {image ? (
-            <img
-              className="dashboard-avatar"
-              src={image}
-              alt={`${name ?? username ?? "GitHub"} avatar`}
-              width={96}
-              height={96}
-            />
-          ) : (
-            <div className="dashboard-avatar dashboard-avatar-placeholder" aria-hidden="true">
-              {username?.[0]?.toUpperCase() ?? "G"}
-            </div>
-          )}
-
-          <dl className="dashboard-details">
-            <div>
-              <dt>Name</dt>
-              <dd>{name ?? "Not provided"}</dd>
-            </div>
-            <div>
-              <dt>Username</dt>
-              <dd>{username ? `@${username}` : "Not provided"}</dd>
-            </div>
-            {email ? (
-              <div>
-                <dt>Email</dt>
-                <dd>{email}</dd>
-              </div>
-            ) : null}
-            <div>
-              <dt>Profile URL</dt>
-              <dd>
-                {resolvedProfileUrl ? (
-                  <a href={resolvedProfileUrl} target="_blank" rel="noopener noreferrer">
-                    {resolvedProfileUrl}
-                  </a>
-                ) : (
-                  "Not provided"
-                )}
-              </dd>
-            </div>
-          </dl>
+      </main>
+    );
+  } catch (error) {
+    const message =
+      error instanceof GitHubApiError
+        ? error.message
+        : "GitHub profile analysis could not be loaded.";
+    return (
+      <main className="dashboard-shell">
+        <DashboardSidebar username={username} />
+        <div className="dashboard-main">
+          <section className="dashboard-error" role="alert">
+            <p className="section-kicker">Analysis unavailable</p>
+            <h1>Unable to load profile data</h1>
+            <p>{message}</p>
+            <a className="secondary" href="/dashboard">Try again</a>
+          </section>
         </div>
-      </section>
-    </main>
-  );
+      </main>
+    );
+  }
 }

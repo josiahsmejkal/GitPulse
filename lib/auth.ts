@@ -11,6 +11,7 @@ declare module "next-auth" {
       image?: string | null;
       username?: string;
       profileUrl?: string;
+      accessToken?: string;
     };
   }
 }
@@ -19,6 +20,7 @@ declare module "next-auth/jwt" {
   interface JWT {
     username?: string;
     profileUrl?: string;
+    accessToken?: string;
   }
 }
 
@@ -30,7 +32,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    async jwt({ token, profile }) {
+    async jwt({ token, profile, account }) {
+      if (account?.access_token) {
+        token.accessToken = account.access_token;
+      }
       if (profile) {
         const githubProfile = profile as unknown as GitHubProfile;
         token.username = githubProfile.login;
@@ -42,6 +47,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async session({ session, token }) {
       session.user.username = token.username;
       session.user.profileUrl = token.profileUrl;
+      session.user.accessToken = token.accessToken;
       return session;
     },
     async redirect({ url, baseUrl }) {
