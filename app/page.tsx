@@ -1,16 +1,33 @@
-import { Nav } from "@/components/brand";
+import { Brand } from "@/components/brand";
 import { Search } from "@/components/search";
+import { PixelWordmark } from "@/components/pixel-wordmark";
+import { Dock } from "@/components/dock";
+
 export default function Home() {
-  return <div className="shell"><Nav/><main>
-    <section className="hero"><span className="eyebrow"><span className="dot"/> Developer activity badge</span>
-      <h1>Your GitHub activity,<br/><span className="accent">at a glance.</span></h1>
-      <p className="lead">Turn your public GitHub profile into a dynamic badge for your README. Simple, transparent, and always up to date.</p>
-      <Search/>
+  return <div className="landing">
+    <div className="landing-stage">
+      <header className="landing-nav"><Brand/><a href="#how-it-works">How it works</a></header>
+      <main className="landing-hero">
+        <PixelWordmark/>
+        <h1>See your GitHub activity<br className="desktop-break"/> at a glance.</h1>
+        <p className="landing-lead">Turn your public GitHub profile into a dynamic badge for your README, with a transparent score you can explore.</p>
+        <details className="badge-form">
+          <summary>Generate your badge</summary>
+          <Search/>
+        </details>
+        <p className="landing-note">Takes a moment. Uses public GitHub data only.</p>
+        <a className="hero-link" href="#score">▸ What does the score mean?</a>
+        <div className="hero-dock"><Dock/><p>GitPulse · Open source</p></div>
+      </main>
+    </div>
+    <section className="landing-info" id="how-it-works">
+      <div className="info-copy">
+        <h2>Get started</h2>
+        <ol><li>Enter a public GitHub username.</li><li>Explore the score and the metrics behind it.</li><li>Copy the badge Markdown into your GitHub README.</li></ol>
+      </div>
+      <div className="info-copy"><h2>How it works</h2><p>GitPulse looks at public repository counts, account age, license coverage and stars to calculate a score from 0 to 100.</p><p>Each profile has a dynamic SVG badge and a report explaining the score.</p></div>
+      <div className="info-copy" id="score"><h2>What the score means</h2><p>The score summarizes public activity. It is a useful signal of repository metadata and does not establish identity or developer skill.</p></div>
+      <div className="info-copy"><h2>Who can see your report</h2><p>Profiles and scores are public. Anyone with a GitHub username can open its GitPulse report or badge URL.</p></div>
     </section>
-    <section className="preview"><span className="caption">Badge preview</span>
-      <svg className="badge" viewBox="0 0 280 64" role="img" aria-label="Example GitPulse badge"><rect x="1" y="1" width="278" height="62" rx="12" fill="#111827" stroke="#344154"/><path d="M12 34h10l5-13 7 23 6-15 4 5h8" fill="none" stroke="#5eead4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><g fontFamily="Verdana,Arial,sans-serif"><text x="64" y="28" fontSize="16" fontWeight="bold" fill="#f1f5f9">GitPulse</text><text x="64" y="45" fontSize="10" fill="#a5b4c7">Public activity</text><text x="263" y="36" textAnchor="end" fontSize="18" fontWeight="bold" fill="#5eead4">84/100</text></g></svg>
-      <span className="caption">Dynamic SVG · README ready</span>
-    </section>
-    <section className="steps">{[["01","Enter your username","Start with any public GitHub profile."],["02","Explore your score","See how public repositories contribute to your score."],["03","Copy your Markdown","Add the dynamic badge to your GitHub README."]].map(([n,t,d])=><article className="step" key={n}><span className="number">{n}</span><h2>{t}</h2><p>{d}</p></article>)}</section>
-  </main><footer className="footer">GitPulse · Built for developers</footer></div>;
+  </div>;
 }

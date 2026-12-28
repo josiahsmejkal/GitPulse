@@ -1,0 +1,83 @@
+/* The grid is fixed to the viewport and remains stationary during scrolling. */
+body::before {
+  --tile: clamp(10px, 1.18vw, 22px);
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #10161c;
+  background-image: url("/grid-edge-left.svg"), url("/grid-edge-right.svg"), url("/grid-tile.svg");
+  background-position: left top, right top, left top;
+  background-size: calc(var(--tile) * 10) calc(var(--tile) * 41), calc(var(--tile) * 10) calc(var(--tile) * 41), var(--tile) var(--tile);
+  background-repeat: repeat-y, repeat-y, repeat;
+  animation: none;
+}
+.landing, .landing-stage { background: transparent; }
+.brand .mark, .landing-nav .mark, .shell .mark { width: 40px; height: 40px; background: none; border: 0; }
+.brand-accent { color: #7ee787; }
+.document-shell { width: min(100%, 1088px); margin: auto; padding: 0 24px 56px; }
+.document-page { max-width: 740px; padding: 52px 0 16px; }
+.document-page h1 { font-size: clamp(42px, 7vw, 68px); font-weight: 800; letter-spacing: -.06em; margin: 12px 0; }
+.document-lead { font-size: 21px; line-height: 1.6; color: #b6c2cf; margin: 0 0 45px; }
+.back-link, .document-block a { color: #83c8ff; text-decoration: underline; text-underline-offset: 3px; }
+.document-block { margin: 0 0 42px; }
+.document-block h2 { font-size: 28px; font-weight: 750; letter-spacing: -.035em; margin: 0 0 12px; }
+.document-block p { font-size: 19px; line-height: 1.7; color: #c1cbd5; }
+.reveal-block { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+.reveal-block.is-visible, .reveal-block:focus-within { opacity: 1; transform: translateY(0); }
+.card.reveal-block { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block { opacity: 1; transform: none; }
+}
+@media (max-width: 650px) {
+  .document-page { padding-top: 32px; }
+  .document-block p { font-size: 17px; }
+}
+
+/* Reference-inspired proportions for the landing page and reading sections. */
+.landing-stage { min-height: 100svh; padding: 0 24px 34px; }
+.landing-nav { max-width: 936px; height: 88px; }
+.landing-nav .brand { font-size: 19px; letter-spacing: -.035em; gap: 10px; }
+.brand .mark, .landing-nav .mark, .shell .mark { width: 32px; height: 28px; }
+.brand .mark svg { width: 32px; height: 24px; }
+.landing-nav > a:last-child { font-size: 18px; font-weight: 600; }
+.landing-hero { max-width: 936px; padding: 18px 0 0; }
+.pixel-wordmark { width: min(100%, 870px); margin: 0 auto 48px; }
+.landing-hero h1 { font-size: clamp(38px, 4.5vw, 60px); line-height: 1.18; letter-spacing: -.05em; }
+.landing-lead { max-width: 600px; margin: 18px auto 0; font-size: clamp(18px, 2vw, 22px); line-height: 1.6; }
+.badge-form { margin: 32px auto 0; }
+.badge-form summary { padding: 16px 25px; font-size: 18px; border-radius: 9px; }
+.landing-note { max-width: 400px; margin: 28px auto 0; font-size: 18px; line-height: 1.6; }
+.hero-link { display: inline-block; color: #83c8ff; font-size: 18px; margin-top: 24px; }
+.hero-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hero-dock { margin: 22px auto 0; }
+.hero-dock p { color: #aab7c4; font-size: 14px; margin: 12px 0 0; }
+.hero-dock .footer-console { vertical-align: middle; }
+.footer-console { gap: 8px; padding: 9px; border-radius: 20px; }
+.footer-console a { width: 48px; height: 48px; border-radius: 12px; }
+.footer-console svg { width: 22px; height: 22px; }
+.landing-info { max-width: 984px; padding: 20px 24px 48px; }
+.info-copy { max-width: 660px; margin: 0 0 66px; }
+.info-copy h2 { font-size: 28px; margin: 0 0 20px; line-height: 1.25; }
+.info-copy p, .info-copy li { color: #d3dce5; font-size: 18px; line-height: 1.7; }
+.info-copy p + p { margin-top: 18px; }
+.info-copy ol { list-style: decimal; padding-left: 25px; }
+.info-copy li + li { margin-top: 8px; }
+.footer-inner { max-width: 936px; }
+@media (max-width: 650px) {
+  .landing-stage { min-height: 100svh; padding: 0 18px 32px; }
+  .landing-nav { height: 66px; }
+  .landing-nav .brand, .landing-nav > a:last-child { font-size: 16px; }
+  .landing-hero { padding-top: 36px; }
+  .pixel-wordmark { margin-bottom: 34px; }
+  .landing-hero h1 { font-size: clamp(34px, 8vw, 46px); }
+  .landing-lead { font-size: 17px; }
+  .landing-note, .hero-link { font-size: 16px; }
+  .info-copy { margin-bottom: 44px; }
+  .info-copy p, .info-copy li { font-size: 17px; }
+  .footer-console a { width: 42px; height: 42px; }
+}
+@media (max-width: 760px) {
+  .pixel-wordmark { width: 86%; }
+}
