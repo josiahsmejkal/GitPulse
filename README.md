@@ -13,6 +13,8 @@ npm run dev
 
 Open http://localhost:3000 and enter a GitHub username. The profile page shows the score, its inputs, and a copyable Markdown embed.
 
+To connect the social dock, copy `.env.example` to `.env.local` and fill in the public LinkedIn, Instagram and portfolio URLs and your Gmail address. GitHub links to josiahsmejkal by default. Unconfigured links appear dimmed and cannot be opened. Restart the development server after editing the file.
+
 ## Scope
 
 This version reads public GitHub REST data without requiring an account. GitHub OAuth, GraphQL and persistent verification records are not implemented. A score describes public activity and repository metadata and does not establish identity or developer skill. GitHub's anonymous API limits can affect availability.

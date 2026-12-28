@@ -17,7 +17,7 @@ export default function Home() {
         </details>
         <p className="landing-note">Takes a moment. Uses public GitHub data only.</p>
         <a className="hero-link" href="#score">▸ What does the score mean?</a>
-        <div className="hero-dock"><Dock/><p>GitPulse · Open source</p></div>
+        <div className="hero-dock"><Dock/><p>Made by josiahsmejkal</p></div>
       </main>
     </div>
     <section className="landing-info" id="how-it-works">

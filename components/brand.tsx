@@ -8,5 +8,5 @@ export function Brand() {
   return <a className="brand" href="/"><span className="mark"><PulseMark/></span><span>GitPulse</span></a>;
 }
 export function Nav() {
-  return <header className="nav"><Brand/><span className="navlink">Open source · v1.0</span></header>;
+  return <header className="nav"><Brand/><span className="navlink">GitPulse · v1.0</span></header>;
 }
