@@ -13,7 +13,7 @@ npm run dev
 
 Open http://localhost:3000 and enter a GitHub username. The profile page shows the score, its inputs, and a copyable Markdown embed.
 
-To connect the social dock, copy `.env.example` to `.env.local` and fill in the public LinkedIn, Instagram and portfolio URLs and your Gmail address. GitHub links to josiahsmejkal by default. Unconfigured links appear dimmed and cannot be opened. Restart the development server after editing the file.
+The social dock links to josiahsmejkal's public accounts by default. Its optional social settings are listed in `.env.example`.
 
 ## Scope
 
@@ -32,7 +32,8 @@ The sample contains up to 100 recently updated public repositories, excluding fo
 
 ## Routes
 
-- `/{username}` displays a public profile.
+- `/u/{username}` displays a public profile. Existing `/{username}` links redirect there.
+- `/api/profile/{username}` returns the public profile report as JSON.
 - `/api/badge/{username}` returns an SVG image.
 
 The copied embed uses the current site's origin. Deploy to a public domain before adding it to a GitHub README.
@@ -49,9 +50,15 @@ Import the repository into Vercel using the Next.js preset. No environment varia
 
 ## Structure
 
-- `app/` contains pages and the badge route.
-- `components/` contains the navigation, search and copy controls.
-- `lib/profile.ts` fetches public metrics and calculates the score.
+- `app/` contains pages, layouts and API routes.
+- `components/landing/` contains the homepage search and wordmark.
+- `components/badge/` contains the Markdown copy control.
+- `components/social/` contains the social dock and its motion.
+- `components/effects/` contains the grid and scroll effects.
+- `components/ui/` contains shared branding, document pages and footer.
+- `lib/github.ts`, `lib/score.ts` and `lib/badge.ts` handle public data, scoring and SVG rendering.
+- `lib/profile.ts` combines the public data and score.
+- `public/` contains static assets and `scripts/` contains the PNG export script.
 
 ## License
 

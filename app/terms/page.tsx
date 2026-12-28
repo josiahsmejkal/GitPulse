@@ -1,4 +1,4 @@
-import { DocumentPage, DocumentBlock } from "@/components/document-page";
+import { DocumentPage, DocumentBlock } from "@/components/ui/document-page";
 export const metadata = { title: "Terms | GitPulse" };
 export default function Terms() {
   return <DocumentPage title="Terms" description="Guidelines for using GitPulse.">

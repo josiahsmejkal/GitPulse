@@ -1,5 +1,5 @@
 import { authorUrl } from "@/lib/site-links";
-import { DockMotion } from "@/components/dock-motion";
+import { DockMotion } from "@/components/social/dock-motion";
 
 type SocialName = "GitHub" | "LinkedIn" | "Instagram" | "Gmail" | "Portfolio";
 

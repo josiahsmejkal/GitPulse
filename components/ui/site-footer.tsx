@@ -1,4 +1,4 @@
-import { Dock } from "@/components/dock";
+import { Dock } from "@/components/social/dock";
 import { authorUrl } from "@/lib/site-links";
 export function SiteFooter() {
   return <footer className="site-footer">

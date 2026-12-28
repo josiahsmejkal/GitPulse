@@ -1,4 +1,4 @@
-import { DocumentPage, DocumentBlock } from "@/components/document-page";
+import { DocumentPage, DocumentBlock } from "@/components/ui/document-page";
 export const metadata = { title: "Privacy | GitPulse" };
 export default function Privacy() {
   return <DocumentPage title="Privacy" description="How GitPulse uses public profile information.">

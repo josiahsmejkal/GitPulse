@@ -1,4 +1,4 @@
-import { DocumentPage, DocumentBlock } from "@/components/document-page";
+import { DocumentPage, DocumentBlock } from "@/components/ui/document-page";
 export const metadata = { title: "Support | GitPulse" };
 export default function Support() {
   const email = process.env.SUPPORT_EMAIL;
